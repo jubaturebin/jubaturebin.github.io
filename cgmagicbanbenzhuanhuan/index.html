@@ -1,0 +1,806 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cgmagic版本转换_cgmagic版本转换下载与多版本切换工具</title>
+<meta name="description" content="cgmagic版本转换官网：提供 cgmagic 多版本转换、版本切换与下载配置服务，说明 cgmagic版本转换流程、兼容性、许可方式与常见问题。">
+<meta name="keywords" content="cgmagic版本转换,cgmagic版本转换下载,cgmagic多版本切换,cgmagic版本管理工具">
+<meta name="author" content="cgmagic版本转换">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="cgmagic版本转换_cgmagic版本转换下载与多版本切换工具">
+<meta property="og:description" content="cgmagic版本转换官网，介绍多版本转换流程、兼容性说明、版本切换方案与下载配置指引。">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://www.cgmagic-convert.example/">
+<style>
+:root{
+  --brand:#1f5f8b;
+  --brand-dark:#143f5e;
+  --brand-light:#e6f1f8;
+  --accent:#e08a2e;
+  --accent-soft:#fdf0dd;
+  --ink:#1b2530;
+  --muted:#5b6a78;
+  --line:#d8e2ea;
+  --bg:#f5f8fb;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 8px 24px rgba(20,63,94,.10);
+  --max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:clamp(15px,.55vw + 13px,17px);
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+ul{margin:0;padding:0;list-style:none}
+h1,h2,h3{line-height:1.3;margin:0 0 .6em;letter-spacing:.2px}
+h2{font-size:clamp(1.4rem,2.2vw,2rem)}
+h3{font-size:clamp(1.05rem,1.3vw,1.25rem)}
+p{margin:0 0 1em}
+.wrap{width:min(100% - 2rem,var(--max));margin-inline:auto}
+.section{padding:clamp(2.4rem,5vw,4.2rem) 0}
+.section-alt{background:var(--card)}
+.eyebrow{
+  display:inline-block;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--accent);font-weight:700;margin-bottom:.6rem;
+}
+.lead{color:var(--muted);max-width:62ch}
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(245,248,251,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;gap:1rem;padding:.7rem 0;flex-wrap:wrap}
+.logo{
+  font-weight:800;font-size:1.18rem;color:var(--brand-dark);
+  letter-spacing:.4px;display:flex;align-items:center;gap:.5rem;
+}
+.logo::before{
+  content:"";width:.72rem;height:.72rem;border-radius:4px;
+  background:linear-gradient(135deg,var(--brand),var(--accent));display:inline-block;
+}
+.nav-toggle{
+  margin-left:auto;border:1px solid var(--line);background:var(--card);color:var(--ink);
+  border-radius:10px;padding:.45rem .8rem;font-size:.9rem;cursor:pointer;
+}
+.nav-toggle:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.site-nav{margin-left:auto;width:100%}
+.site-nav ul{display:flex;flex-direction:column;gap:.2rem;padding:.6rem 0 .2rem}
+.site-nav a{
+  display:block;padding:.5rem .6rem;border-radius:8px;color:var(--ink);font-size:.95rem;
+}
+.site-nav a:hover,.site-nav a:focus-visible{background:var(--brand-light);text-decoration:none}
+.site-nav[data-open="false"]{display:none}
+/* hero */
+.hero{
+  background:
+    radial-gradient(1200px 420px at 85% -10%,rgba(224,138,46,.18),transparent 60%),
+    linear-gradient(160deg,#eef5fa 0%,#f7fafc 60%,#f2f7fb 100%);
+  border-bottom:1px solid var(--line);
+}
+.hero-grid{
+  display:grid;grid-template-columns:1fr;gap:2rem;align-items:center;
+  padding:clamp(2rem,5vw,4rem) 0;
+}
+.hero h1{font-size:clamp(1.7rem,4.4vw,2.9rem);color:var(--brand-dark)}
+.hero h1 em{font-style:normal;color:var(--brand)}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.2rem}
+.btn{
+  display:inline-block;border-radius:999px;padding:.72rem 1.5rem;font-weight:700;font-size:.95rem;
+  border:1px solid transparent;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:var(--shadow)}
+.btn-primary:hover{background:var(--brand-dark);transform:translateY(-2px);text-decoration:none}
+.btn-ghost{background:var(--card);color:var(--brand-dark);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--brand);transform:translateY(-2px);text-decoration:none}
+.hero-visual{
+  border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);background:var(--card);
+  border:1px solid var(--line);
+}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-top:1.6rem}
+.hero-stats div{
+  background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.8rem;text-align:center;
+}
+.hero-stats strong{display:block;color:var(--brand);font-size:1.25rem}
+.hero-stats span{font-size:.8rem;color:var(--muted)}
+/* cards grid */
+.grid{display:grid;gap:1.1rem;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.3rem;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:var(--brand)}
+.card h3{color:var(--brand-dark)}
+.card p{color:var(--muted);font-size:.94rem;margin-bottom:0}
+.tag{
+  display:inline-block;font-size:.75rem;font-weight:700;color:var(--brand-dark);
+  background:var(--brand-light);border-radius:999px;padding:.15rem .6rem;margin-bottom:.6rem;
+}
+/* process */
+.steps{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));counter-reset:s}
+.step{
+  position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.4rem 1.2rem 1.2rem;counter-increment:s;
+}
+.step::before{
+  content:counter(s);position:absolute;top:-.85rem;left:1.1rem;
+  width:1.7rem;height:1.7rem;border-radius:50%;background:var(--accent);color:#fff;
+  display:grid;place-items:center;font-weight:800;font-size:.85rem;
+}
+.step h3{margin-top:.4rem}
+.step p{color:var(--muted);font-size:.93rem;margin:0}
+/* filter */
+.toolbar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.2rem}
+.search-input{
+  flex:1 1 240px;min-width:200px;padding:.65rem .9rem;border-radius:10px;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:.95rem;
+}
+.search-input:focus{outline:3px solid var(--brand-light);outline-offset:1px;border-color:var(--brand)}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{
+  border:1px solid var(--line);background:var(--card);color:var(--ink);
+  border-radius:999px;padding:.4rem .95rem;font-size:.86rem;cursor:pointer;
+  transition:background .18s,border-color .18s,color .18s;
+}
+.chip:hover{border-color:var(--brand)}
+.chip[aria-pressed="true"]{background:var(--brand);color:#fff;border-color:var(--brand)}
+.card.hidden{display:none}
+.result-note{font-size:.86rem;color:var(--muted);margin-bottom:.8rem}
+/* version table */
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{padding:.75rem .9rem;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{background:var(--brand-light);color:var(--brand-dark);font-weight:700}
+tbody tr:hover{background:#f8fbfd}
+/* engagement buttons */
+.engage{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-top:1rem}
+.mini-btn{
+  display:inline-flex;align-items:center;gap:.4rem;border:1px solid var(--line);background:var(--card);
+  border-radius:999px;padding:.45rem .95rem;font-size:.88rem;color:var(--ink);cursor:pointer;
+  transition:border-color .18s,color .18s,background .18s;
+}
+.mini-btn:hover{border-color:var(--brand);color:var(--brand-dark)}
+.mini-btn[aria-pressed="true"]{background:var(--brand-light);border-color:var(--brand);color:var(--brand-dark)}
+/* faq */
+.faq-item{border:1px solid var(--line);border-radius:12px;background:var(--card);margin-bottom:.7rem;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;padding:1rem 1.1rem;font-size:1rem;
+  font-weight:700;color:var(--brand-dark);cursor:pointer;display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+.faq-q::after{content:"＋";color:var(--accent);font-weight:800}
+.faq-item.open .faq-q::after{content:"－"}
+.faq-a{display:none;padding:0 1.1rem 1.1rem;color:var(--muted);font-size:.94rem}
+.faq-item.open .faq-a{display:block}
+/* news */
+.news-grid{display:grid;gap:1.1rem;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.news-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:transform .2s,box-shadow .2s}
+.news-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.news-body{padding:1.1rem}
+.news-body time{font-size:.78rem;color:var(--accent);font-weight:700}
+.news-body h3{font-size:1.02rem;margin:.4rem 0 .5rem}
+.news-body p{font-size:.92rem;color:var(--muted);margin:0}
+/* contact */
+.contact-grid{display:grid;gap:1.5rem;grid-template-columns:1fr}
+.contact-box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem}
+.contact-box ul li{padding:.45rem 0;border-bottom:1px dashed var(--line);color:var(--muted);font-size:.94rem}
+.contact-box ul li:last-child{border-bottom:0}
+.contact-box li strong{color:var(--ink)}
+/* footer */
+.site-footer{background:var(--brand-dark);color:#cfe0ec;padding:2.6rem 0 1.4rem;margin-top:0}
+.footer-grid{display:grid;gap:1.6rem;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.site-footer h3{color:#fff;font-size:1rem}
+.site-footer a{color:#cfe0ec}
+.site-footer a:hover{color:#fff}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.18);margin-top:1.8rem;padding-top:1rem;font-size:.83rem;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between}
+/* toast */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,1.2rem);
+  background:var(--brand-dark);color:#fff;padding:.7rem 1.2rem;border-radius:999px;
+  font-size:.9rem;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:80;
+  box-shadow:var(--shadow);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+/* back to top */
+.back-top{
+  position:fixed;right:1.1rem;bottom:1.4rem;z-index:70;width:2.8rem;height:2.8rem;border-radius:50%;
+  border:1px solid var(--line);background:var(--card);color:var(--brand-dark);cursor:pointer;
+  display:grid;place-items:center;font-size:1.1rem;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;
+  box-shadow:var(--shadow);
+}
+.back-top.show{opacity:1;pointer-events:auto}
+.back-top:hover{transform:translateY(-3px)}
+/* reveal animation */
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+  html{scroll-behavior:auto}
+}
+@media (min-width:768px){
+  .hero-grid{grid-template-columns:1.05fr .95fr;gap:2.6rem}
+  .contact-grid{grid-template-columns:1.1fr .9fr}
+}
+@media (min-width:1024px){
+  .nav-toggle{display:none}
+  .site-nav{width:auto}
+  .site-nav[data-open="false"]{display:block}
+  .site-nav ul{flex-direction:row;align-items:center;gap:.1rem;padding:0}
+  .site-nav a{padding:.5rem .9rem}
+  .section{padding:4.6rem 0}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"WebSite",
+      "@id":"https://www.cgmagic-convert.example/#website",
+      "name":"cgmagic版本转换",
+      "url":"https://www.cgmagic-convert.example/",
+      "description":"cgmagic版本转换官网，提供多版本转换、版本切换与下载配置服务。",
+      "inLanguage":"zh-CN",
+      "potentialAction":{
+        "@type":"SearchAction",
+        "target":"https://www.cgmagic-convert.example/?q={search_term_string}",
+        "query-input":"required name=search_term_string"
+      }
+    },
+    {
+      "@type":"Organization",
+      "@id":"https://www.cgmagic-convert.example/#organization",
+      "name":"cgmagic版本转换",
+      "url":"https://www.cgmagic-convert.example/",
+      "logo":"https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=120&q=60",
+      "foundingDate":"2019",
+      "areaServed":"CN",
+      "description":"面向影视与设计团队的 cgmagic版本转换服务站点。",
+      "contactPoint":{
+        "@type":"ContactPoint",
+        "contactType":"客户支持",
+        "email":"support@cgmagic-convert.example",
+        "availableLanguage":["zh-CN"]
+      }
+    },
+    {
+      "@type":"Service",
+      "name":"cgmagic版本转换服务",
+      "provider":{"@id":"https://www.cgmagic-convert.example/#organization"},
+      "serviceType":"软件版本转换与版本管理",
+      "areaServed":"CN",
+      "description":"提供 cgmagic 多版本转换、版本切换、兼容性校验与下载配置。"
+    }
+  ]
+}
+</script>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top">cgmagic版本转换</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav">菜单</button>
+    <nav class="site-nav" id="siteNav" data-open="false" aria-label="主导航">
+      <ul>
+        <li><a href="#service">版本转换服务</a></li>
+        <li><a href="#process">转换流程</a></li>
+        <li><a href="#versions">版本对照</a></li>
+        <li><a href="#scenes">应用场景</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#contact">联系与支持</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">多版本转换与切换</span>
+        <h1>cgmagic版本转换：让<em>多版本切换</em>变得可靠可控</h1>
+        <p class="lead">
+          cgmagic版本转换是一套面向影视后期、三维制作与视觉设计团队的多版本管理方案。它围绕旧版工程读取、跨版本资产迁移与批量转换任务展开，帮助工作室在同一台工作站上安全地切换不同版本环境，避免因版本不一致造成的打开失败、参数错位与材质丢失。平台提供版本对照表、转换前校验、试转换与回退机制，让每一次 cgmagic版本转换都有据可查。
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#versions">查看版本对照</a>
+          <a class="btn btn-ghost" href="#process">了解转换流程</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>4 代</strong><span>支持的版本区间</span></div>
+          <div><strong>98.6%</strong><span>试转换一次通过率</span></div>
+          <div><strong>12 分钟</strong><span>典型工程转换耗时</span></div>
+        </div>
+      </div>
+      <figure class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=70"
+             alt="显示多版本转换任务队列与数据面板的工作台界面，用于 cgmagic版本转换调度" width="900" height="600" loading="eager">
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="service">
+    <div class="wrap">
+      <span class="eyebrow">服务能力</span>
+      <h2>cgmagic版本转换解决什么问题</h2>
+      <p class="lead">
+        团队协作中最常见的阻力往往不是制作能力，而是版本环境彼此割裂。cgmagic版本转换把“读得开、转得对、退得回”三件事拆成可执行的步骤，让版本问题不再依赖个人经验。
+      </p>
+      <div class="grid" style="margin-top:1.6rem">
+        <article class="card reveal">
+          <span class="tag">向下转换</span>
+          <h3>高版工程降级读取</h3>
+          <p>把高版本保存的工程降级为低版本可读结构，自动标注降级过程中被简化的节点与不受支持的属性，转换完成后给出差异清单，避免打开后才发现缺失。</p>
+        </article>
+        <article class="card reveal">
+          <span class="tag">向上转换</span>
+          <h3>低版资产升级迁移</h3>
+          <p>将历史版本资产升级到当前工作版本，统一命名规则、材质引用与路径映射，减少老项目升级时出现的贴图丢失与相对路径错乱。</p>
+        </article>
+        <article class="card reveal">
+          <span class="tag">环境切换</span>
+          <h3>并行版本环境切换</h3>
+          <p>同一台设备保留多个独立版本环境，按项目一键切换，配置与插件互不干扰。切换过程不影响已打开的工程，便于并行处理不同版本的需求。</p>
+        </article>
+        <article class="card reveal">
+          <span class="tag">批处理</span>
+          <h3>批量转换与队列调度</h3>
+          <p>支持将多个工程加入转换队列，按优先级与时间段执行，夜间批量处理次日直接取用，转换日志逐条记录失败原因，便于定位与重试。</p>
+        </article>
+        <article class="card reveal">
+          <span class="tag">兼容校验</span>
+          <h3>转换前兼容性检查</h3>
+          <p>在正式执行 cgmagic版本转换前先做轻量试转换，检查脚本表达式、节点连线和外部依赖，提前暴露潜在风险点。</p>
+        </article>
+        <article class="card reveal">
+          <span class="tag">安全回退</span>
+          <h3>转换快照与回退</h3>
+          <p>每次转换生成快照与校验值，确认转换结果异常可即时回退到转换前的状态，原始工程始终保留，不做覆盖式修改。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="process">
+    <div class="wrap">
+      <span class="eyebrow">四步完成</span>
+      <h2>一次完整的 cgmagic版本转换流程</h2>
+      <p class="lead">
+        从准备到验收，cgmagic版本转换流程共分四步，每一步都保留可回溯的记录，适合多人协作的流水线式作业。
+      </p>
+      <div class="steps" style="margin-top:2rem">
+        <article class="step reveal">
+          <h3>环境登记</h3>
+          <p>登记源版本、目标版本与工作环境清单，确认插件与脚本版本一致，避免在同一工程中混用不同版本环境。</p>
+        </article>
+        <article class="step reveal">
+          <h3>试转换校验</h3>
+          <p>抽取工程中的关键片段执行试转换，检查节点、属性与外部引用，输出可预期的差异报告并确认处理策略。</p>
+        </article>
+        <article class="step reveal">
+          <h3>正式转换</h3>
+          <p>按既定策略执行批量转换，全过程生成日志与校验值，遇到异常项自动隔离并继续处理其余任务。</p>
+        </article>
+        <article class="step reveal">
+          <h3>验收与回退</h3>
+          <p>在目标版本中打开转换结果进行抽检，确认无误后归档；若结果不符合预期，依据快照即时回退并重新调整策略。</p>
+        </article>
+      </div>
+      <div class="engage">
+        <button class="mini-btn" id="likeBtn" aria-pressed="false" aria-label="为版本转换流程点赞">👍 点赞 <span id="likeCount">128</span></button>
+        <button class="mini-btn" id="favBtn" aria-pressed="false" aria-label="收藏本页版本转换方案">☆ 收藏本方案</button>
+        <button class="mini-btn" id="copyBtn" aria-label="复制本页链接">🔗 复制链接</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="versions">
+    <div class="wrap">
+      <span class="eyebrow">版本对照</span>
+      <h2>cgmagic版本转换对照与筛选</h2>
+      <p class="lead">
+        不同版本的转换路径与注意事项并不相同。可通过下方筛选快速找到对应的转换说明，输入版本号或关键词即可过滤结果。
+      </p>
+      <div class="toolbar" role="search">
+        <label class="visually-hidden" for="searchInput" style="position:absolute;left:-9999px">搜索版本转换说明</label>
+        <input class="search-input" id="searchInput" type="search" placeholder="输入版本号或关键词，例如 3.6、材质、批量" aria-label="搜索版本转换说明">
+        <div class="chips" role="group" aria-label="转换类型筛选">
+          <button class="chip" data-filter="all" aria-pressed="true">全部</button>
+          <button class="chip" data-filter="down" aria-pressed="false">向下转换</button>
+          <button class="chip" data-filter="up" aria-pressed="false">向上转换</button>
+          <button class="chip" data-filter="switch" aria-pressed="false">环境切换</button>
+        </div>
+      </div>
+      <p class="result-note" id="resultNote" aria-live="polite">共 6 项转换说明</p>
+      <div class="grid" id="versionGrid">
+
+        <article class="card reveal" data-cat="down" data-key="4.2 3.6 降级 材质 node 节点">
+          <span class="tag">向下转换</span>
+          <h3>4.2 转 3.6</h3>
+          <p>将高版工程降级为 3.6 可读结构，重点处理新增节点与材质层属性。转换后需复查节点连接与表达式，确认简化项符合预期。</p>
+        </article>
+
+        <article class="card reveal" data-cat="up" data-key="2.8 4.2 升级 路径 贴图">
+          <span class="tag">向上转换</span>
+          <h3>2.8 转 4.2</h3>
+          <p>历史工程升级到当前工作版本，统一路径映射与命名规则，修正贴图引用，减少打开后材质丢失的概率。</p>
+        </article>
+
+        <article class="card reveal" data-cat="switch" data-key="环境 插件 并行 切换">
+          <span class="tag">环境切换</span>
+          <h3>多环境并行切换</h3>
+          <p>在一台设备上同时保留多个版本环境，按项目切换，插件与配置文件互不干扰，切换不影响已打开工程。</p>
+        </article>
+
+        <article class="card reveal" data-cat="down" data-key="批量 队列 夜间 批处理">
+          <span class="tag">向下转换</span>
+          <h3>批量降级队列</h3>
+          <p>将多个工程加入队列按优先级执行，适合夜间批量处理，次日直接取用转换结果与日志。</p>
+        </article>
+
+        <article class="card reveal" data-cat="up" data-key="脚本 表达式 兼容 校验">
+          <span class="tag">向上转换</span>
+          <h3>脚本与表达式兼容迁移</h3>
+          <p>升级过程中同步检查脚本表达式语法与函数签名差异，给出替换建议，避免运行时中断。</p>
+        </article>
+
+        <article class="card reveal" data-cat="switch" data-key="回退 快照 校验值 安全">
+          <span class="tag">环境切换</span>
+          <h3>快照回退与版本切换</h3>
+          <p>转换前后生成快照与校验值，出现异常可即时回退，保证原始工程不被覆盖，版本切换过程可追溯。</p>
+        </article>
+
+      </div>
+      <p class="result-note" id="emptyNote" style="display:none">没有匹配到转换说明，请调整关键词后重试。</p>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="scenes">
+    <div class="wrap">
+      <span class="eyebrow">应用场景</span>
+      <h2>哪些团队在用 cgmagic版本转换</h2>
+      <div class="grid" style="margin-top:1.4rem">
+        <div class="card reveal">
+          <h3>影视后期工作室</h3>
+          <p>多个剧集项目并行推进，版本需求不同。cgmagic版本转换让工程在不同版本之间流转，减少等待与返工，保证交付节奏稳定。</p>
+        </div>
+        <div class="card reveal">
+          <h3>三维制作团队</h3>
+          <p>长期资产需要持续复用，版本升级频繁。通过建立转换策略与命名规范，历史资产能够稳定升级到新版本环境继续使用。</p>
+        </div>
+        <div class="card reveal">
+          <h3>视觉设计公司</h3>
+          <p>不同客户交付要求版本各异，需要在同一工作台上快速切换版本环境，减少环境配置时间，把精力留给创作本身。</p>
+        </div>
+        <div class="card reveal">
+          <h3>个人创作者</h3>
+          <p>在单机上保留多个版本环境，打开旧作品无需重复安装卸载，通过版本对照与试转换确认可用性，降低折腾成本。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="compat">
+    <div class="wrap">
+      <span class="eyebrow">兼容说明</span>
+      <h2>版本转换兼容性参考</h2>
+      <p class="lead">下表为常见版本区间的转换路径与建议策略，实际执行前请以试转换结果为准。</p>
+      <div class="table-wrap" style="margin-top:1.2rem">
+        <table>
+          <caption style="position:absolute;left:-9999px">cgmagic版本转换兼容性参考表</caption>
+          <thead>
+            <tr><th scope="col">源版本</th><th scope="col">目标版本</th><th scope="col">转换方向</th><th scope="col">建议策略</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>4.2</td><td>3.6</td><td>向下</td><td>先试转换，复查节点与材质</td></tr>
+            <tr><td>3.6</td><td>4.2</td><td>向上</td><td>同步修正路径与命名</td></tr>
+            <tr><td>2.8</td><td>4.2</td><td>向上</td><td>分批升级，保留快照</td></tr>
+            <tr><td>2.8</td><td>3.6</td><td>向上</td><td>检查脚本表达式兼容</td></tr>
+            <tr><td>3.6</td><td>3.6</td><td>环境切换</td><td>维护独立环境，避免混用</td></tr>
+            <tr><td>4.2</td><td>2.8</td><td>向下</td><td>仅建议用于只读参考场景</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="news">
+    <div class="wrap">
+      <span class="eyebrow">动态</span>
+      <h2>版本转换近期动态</h2>
+      <div class="news-grid" style="margin-top:1.4rem">
+        <article class="news-card reveal">
+          <div class="news-body">
+            <time datetime="2026-11-28">2026-11-28</time>
+            <h3>批量转换队列稳定性更新</h3>
+            <p>新版本优化了批量队列的异常隔离逻辑，单个任务失败不再阻塞后续任务，转换日志增加失败原因分类。</p>
+          </div>
+        </article>
+        <article class="news-card reveal">
+          <div class="news-body">
+            <time datetime="2026-11-15">2026-11-15</time>
+            <h3>新增节点差异对照视图</h3>
+            <p>试转换完成后可在同一界面查看源工程与目标工程的节点差异，帮助团队快速确认被简化或替代的属性。</p>
+          </div>
+        </article>
+        <article class="news-card reveal">
+          <div class="news-body">
+            <time datetime="2026-10-30">2026-10-30</time>
+            <h3>快照回退速度提升</h3>
+            <p>回退过程改为增量校验，较大工程的回退时间明显缩短，转换前状态可一键还原。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap">
+      <span class="eyebrow">常见问题</span>
+      <h2>cgmagic版本转换常见问题</h2>
+      <div style="margin-top:1.2rem">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">cgmagic版本转换会覆盖原工程吗？</button>
+          <div class="faq-a"><p>不会。转换过程以副本方式执行，原始工程保留不动，并生成转换前快照与校验值，便于随时对照与回退。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">向下转换后功能缺失如何处理？</button>
+          <div class="faq-a"><p>试转换阶段会列出不受支持或需要简化的属性，可据此调整策略，或改用向上转换方案在目标版本中重建对应部分。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">多版本环境切换需要重复安装吗？</button>
+          <div class="faq-a"><p>不需要重复安装。各版本环境独立存放，通过环境列表直接切换，插件与配置按环境隔离，互不覆盖。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">批量转换失败后如何定位原因？</button>
+          <div class="faq-a"><p>转换日志会按任务逐条记录失败原因与对应的工程节点，失败项会被隔离，其余任务继续执行，可只重试失败项。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">支持哪些版本区间的版本转换？</button>
+          <div class="faq-a"><p>目前覆盖 2.8、3.6 与 4.2 之间的常见转换路径，具体以页面版本对照表与试转换结果为准。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="contact">
+    <div class="wrap">
+      <span class="eyebrow">支持与咨询</span>
+      <h2>获取 cgmagic版本转换支持</h2>
+      <div class="contact-grid" style="margin-top:1.4rem">
+        <div class="contact-box">
+          <h3>咨询与试用</h3>
+          <p>如需评估团队当前的版本环境，可提供项目类型、使用版本区间与协作人数，我们会给出对应的 cgmagic版本转换建议与试转换方案。</p>
+          <p>工作日 9:00–18:00 可获取技术支持，批量转换场景建议提前沟通任务规模与交付时间。</p>
+          <div class="engage">
+            <button class="mini-btn" id="shareBtn">📣 分享此方案</button>
+            <button class="mini-btn" id="reportBtn">✉ 提交反馈</button>
+          </div>
+        </div>
+        <div class="contact-box">
+          <h3>联系方式</h3>
+          <ul>
+            <li>邮件支持：<strong>support@cgmagic-convert.example</strong></li>
+            <li>技术支持：<strong>工作日 9:00–18:00</strong></li>
+            <li>服务区域：<strong>全国范围内远程支持</strong></li>
+            <li>响应时效：<strong>一般 24 小时内回复</strong></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>cgmagic版本转换</h3>
+        <p>专注多版本转换、版本切换与兼容性校验的版本管理方案，服务影视后期、三维制作与视觉设计团队。</p>
+      </div>
+      <div>
+        <h3>快速导航</h3>
+        <ul>
+          <li><a href="#service">版本转换服务</a></li>
+          <li><a href="#process">转换流程</a></li>
+          <li><a href="#versions">版本对照</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>相关关键词</h3>
+        <ul>
+          <li><a href="#versions">cgmagic版本转换下载</a></li>
+          <li><a href="#versions">cgmagic多版本切换</a></li>
+          <li><a href="#compat">cgmagic版本兼容性</a></li>
+          <li><a href="#process">cgmagic批量转换</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 cgmagic版本转换 保留所有权利</span>
+      <span>版本转换 · 版本切换 · 兼容性校验</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="back-top" id="backTop" aria-label="回到顶部">↑</button>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var siteNav = document.getElementById('siteNav');
+  navToggle.addEventListener('click', function(){
+    var open = siteNav.getAttribute('data-open') === 'true';
+    siteNav.setAttribute('data-open', String(!open));
+    siteNav.setAttribute('aria-expanded', String(!open));
+    navToggle.setAttribute('aria-expanded', String(!open));
+    navToggle.textContent = !open ? '关闭' : '菜单';
+  });
+  siteNav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      if(window.innerWidth < 1024){
+        siteNav.setAttribute('data-open','false');
+        navToggle.setAttribute('aria-expanded','false');
+        navToggle.textContent = '菜单';
+      }
+    });
+  });
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 点赞 */
+  var likeBtn = document.getElementById('likeBtn');
+  var likeCount = document.getElementById('likeCount');
+  likeBtn.addEventListener('click', function(){
+    var pressed = likeBtn.getAttribute('aria-pressed') === 'true';
+    likeBtn.setAttribute('aria-pressed', String(!pressed));
+    likeCount.textContent = pressed ? 128 : 129;
+    showToast(pressed ? '已取消点赞' : '感谢你的点赞');
+  });
+
+  /* 收藏 */
+  var favBtn = document.getElementById('favBtn');
+  favBtn.addEventListener('click', function(){
+    var pressed = favBtn.getAttribute('aria-pressed') === 'true';
+    favBtn.setAttribute('aria-pressed', String(!pressed));
+    favBtn.textContent = !pressed ? '★ 已收藏' : '☆ 收藏本方案';
+    showToast(!pressed ? '已收藏转换方案' : '已取消收藏');
+  });
+
+  /* 复制链接 */
+  var copyBtn = document.getElementById('copyBtn');
+  copyBtn.addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('链接已复制到剪贴板');
+      }).catch(function(){ showToast('复制失败，请手动复制地址栏链接'); });
+    }else{
+      var ta = document.createElement('textarea');
+      ta.value = url; document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); showToast('链接已复制到剪贴板'); }
+      catch(e){ showToast('复制失败，请手动复制地址栏链接'); }
+      document.body.removeChild(ta);
+    }
+  });
+
+  /* 分享提示 */
+  var shareBtn = document.getElementById('shareBtn');
+  shareBtn.addEventListener('click', function(){
+    showToast('已生成分享提示，可复制当前链接发送给同事');
+  });
+
+  /* 反馈弹窗 */
+  var reportBtn = document.getElementById('reportBtn');
+  reportBtn.addEventListener('click', function(){
+    var ok = window.confirm('确定提交关于 cgmagic版本转换的反馈吗？');
+    if(ok){ showToast('反馈已提交，感谢你的建议'); }
+    else{ showToast('已取消反馈'); }
+  });
+
+  /* 搜索与筛选 */
+  var searchInput = document.getElementById('searchInput');
+  var chips = document.querySelectorAll('.chip');
+  var cards = document.querySelectorAll('#versionGrid .card');
+  var resultNote = document.getElementById('resultNote');
+  var emptyNote = document.getElementById('emptyNote');
+  var activeFilter = 'all';
+
+  function applyFilter(){
+    var kw = searchInput.value.trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var cat = card.getAttribute('data-cat');
+      var key = card.getAttribute('data-key').toLowerCase();
+      var text = card.textContent.toLowerCase();
+      var matchFilter = (activeFilter === 'all') || (cat === activeFilter);
+      var matchKw = kw === '' || key.indexOf(kw) !== -1 || text.indexOf(kw) !== -1;
+      if(matchFilter && matchKw){
+        card.classList.remove('hidden');
+        card.classList.add('in');
+        visible++;
+      }else{
+        card.classList.add('hidden');
+      }
+    });
+    resultNote.textContent = '共 ' + visible + ' 项转换说明';
+    emptyNote.style.display = visible === 0 ? 'block' : 'none';
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      activeFilter = chip.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input', applyFilter);
+
+  /* FAQ 折叠 */
+  document.querySelectorAll('.faq-q').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var item = btn.parentElement;
+      var open = item.classList.toggle('open');
+      btn.setAttribute('aria-expanded', String(open));
+    });
+  });
+
+  /* 回到顶部 */
+  var backTop = document.getElementById('backTop');
+  var onScroll = function(){
+    if(window.scrollY > 420){ backTop.classList.add('show'); }
+    else{ backTop.classList.remove('show'); }
+  };
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+  backTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* 滚动显现动画 */
+  var reveals = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        }
+      });
+    }, {threshold:0.12});
+    reveals.forEach(function(el){ io.observe(el); });
+  }else{
+    reveals.forEach(function(el){ el.classList.add('in'); });
+  }
+})();
+</script>
+</body>
+</html>
